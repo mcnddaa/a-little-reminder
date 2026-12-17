@@ -47,6 +47,36 @@
 
     </main>
 
+<section class="letters">
+  <div class="eyebrow">A LETTER FOR YOUR HEART</div>
+  <h2>What do you need today?</h2>
+  <p>Choose a little letter. It was written with you in mind.</p>
+
+  <div class="letter-grid">
+    <button onclick="showMessage(0)">♡ When you're tired</button>
+    <button onclick="showMessage(1)">♡ When you're lonely</button>
+    <button onclick="showMessage(2)">♡ When you doubt yourself</button>
+    <button onclick="showMessage(3)">♡ When you need hope</button>
+  </div>
+
+  <div id="message" class="message"></div>
+</section>
+
+<script>
+const messages = [
+  "Dear you, you have done enough for today. Rest is not a reward you have to earn. You deserve it, too. ♡",
+  "Dear stranger, even when the world feels quiet, your presence still matters. You are worthy of friendship and kindness.",
+  "Please don't measure your worth by how far others have gone. Your journey is allowed to look different. ♡",
+  "Some beautiful things take time. Keep giving yourself the chance to discover them."
+];
+
+function showMessage(index) {
+  const box = document.getElementById("message");
+  box.innerHTML = "<h3>Dear stranger,</h3><p>" + messages[index] + "</p><span>With kindness, ♡</span>";
+  box.style.display = "block";
+}
+</script>
+
     <footer>
       YOU ARE WORTHY OF GOOD THINGS.
     </footer>
