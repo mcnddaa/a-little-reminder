@@ -205,6 +205,23 @@ function newNote() {
   letter.style.display = "block";
 }
   </script>
+<audio id="backgroundMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
 
+<button class="music-toggle" onclick="toggleMusic()">
+  ♫ Play our little song
+</button>
+
+<script>
+  function toggleMusic() {
+    const music = document.getElementById("backgroundMusic");
+    if (music.paused) {
+      music.play();
+    } else {
+      music.pause();
+    }
+  }
+</script>
 </body>
 </html>
