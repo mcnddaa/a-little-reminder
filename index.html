@@ -185,13 +185,41 @@
 
   </div>
 
-  <audio id="backgroundMusic" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
+ <button id="musicButton" class="music-button" onclick="toggleMusic()">
+  ♫ <span>Play Restoe Bumi</span>
+</button>
 
-  <button class="music-toggle" onclick="toggleMusic()">
-    ♫ A little melody
-  </button>
+<div id="youtubePlayer" style="position:absolute; left:-9999px;"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+let isPlaying = false;
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('youtubePlayer', {
+    height: '1',
+    width: '1',
+    videoId: 'Gfu_kdZ8D34',
+    playerVars: { playsinline: 1 }
+  });
+}
+
+function toggleMusic() {
+  if (!player) return;
+
+  if (isPlaying) {
+    player.pauseVideo();
+    isPlaying = false;
+    document.querySelector('#musicButton span').textContent = 'Play Restoe Bumi';
+  } else {
+    player.playVideo();
+    isPlaying = true;
+    document.querySelector('#musicButton span').textContent = 'Now playing ♡';
+  }
+}
+</script>
 
   <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
     ↑ Back to top
