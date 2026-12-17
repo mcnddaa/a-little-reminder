@@ -388,3 +388,12 @@ footer {
     transform: translateY(-5px);
   }
 }
+.heart-decoration {
+  text-align: center;
+  padding: 25px 10px;
+  color: #A88B70;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
