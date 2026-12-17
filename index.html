@@ -77,6 +77,38 @@ function showMessage(index) {
 }
 </script>
 
+<section class="kindness">
+  <div class="eyebrow">SPREAD A LITTLE KINDNESS</div>
+  <h2>Leave a little love.</h2>
+  <p>Write something kind for someone you may never meet.</p>
+
+  <div class="kindness-box">
+    <textarea id="kindMessage"
+      placeholder="Write your little message here..."></textarea>
+
+    <button class="main-button" onclick="sendKindness()">
+      Send a little kindness ♡
+    </button>
+
+    <p id="kindResult"></p>
+  </div>
+</section>
+
+<script>
+function sendKindness() {
+  const input = document.getElementById("kindMessage");
+  const result = document.getElementById("kindResult");
+
+  if (input.value.trim() === "") {
+    result.textContent = "Write a little message first ♡";
+    return;
+  }
+
+  result.textContent = "Thank you for making the internet a kinder place. ♡";
+  input.value = "";
+}
+</script>
+
     <footer>
       YOU ARE WORTHY OF GOOD THINGS.
     </footer>
