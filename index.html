@@ -214,14 +214,18 @@ function newNote() {
 </button>
 
 <script>
-  function toggleMusic() {
-    const music = document.getElementById("backgroundMusic");
-    if (music.paused) {
-      music.play();
-    } else {
-      music.pause();
-    }
+ function toggleMusic() {
+  const music = document.getElementById("backgroundMusic");
+  const button = document.querySelector(".music-toggle");
+
+  if (music.paused) {
+    music.play();
+    button.innerHTML = "♫ Now playing...";
+  } else {
+    music.pause();
+    button.innerHTML = "♫ A little melody";
   }
+}
 </script>
 </body>
 </html>
