@@ -398,3 +398,31 @@ footer {
   font-size: 12px;
   letter-spacing: 3px;
 }
+#backToTop {
+  position: fixed;
+  bottom: 85px;
+  right: 25px;
+  padding: 12px 20px;
+  border: 1px solid #D9C3A9;
+  border-radius: 30px;
+  background: #49382E;
+  color: #FFF9F1;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 10;
+}
+
+#backToTop:hover {
+  background: #9A7455;
+  transform: translateY(-4px);
+}
+.little-things > div {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.little-things > div:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(73, 56, 46, 0.10);
+}
