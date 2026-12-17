@@ -721,3 +721,13 @@ button:active {
   color: #fffaf4;
   transform: translateY(-4px);
 }
+#youtubePlayer {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+  bottom: 0;
+}
