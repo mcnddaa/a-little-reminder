@@ -300,3 +300,21 @@ footer {
 .envelope:not(.opened):hover .envelope-flap {
   transform: rotateX(15deg);
 }
+.hero,
+.letters,
+.kindness,
+.little-things,
+.random-note {
+  animation: fadeIn 1.2s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
