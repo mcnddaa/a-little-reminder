@@ -242,3 +242,53 @@ footer {
     font-size: 34px;
   }
 }
+
+.random-note {
+  padding: 90px 20px;
+  text-align: center;
+  background: #F0E8DD;
+}
+
+.random-note h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.random-note > p {
+  color: #806B59;
+  line-height: 1.8;
+}
+
+.random-paper {
+  max-width: 550px;
+  margin: 40px auto 0;
+  padding: 45px 30px;
+  background: #FFFEFA;
+  border: 1px solid #D9CBBB;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(73,56,46,0.07);
+}
+
+#randomText {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  line-height: 1.8;
+  color: #594435;
+  font-style: italic;
+}
+
+.random-paper .main-button {
+  margin-top: 30px;
+}
+
+@media (max-width: 500px) {
+  .random-note h2 {
+    font-size: 31px;
+  }
+
+  .random-paper {
+    padding: 30px 20px;
+  }
+}
