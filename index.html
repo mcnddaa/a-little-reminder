@@ -307,16 +307,43 @@
       }
     });
   </script>
-<!-- Restoe Bumi Music Player -->
-<div class="music-player">
-  <iframe
-    src="https://www.youtube.com/embed/Gfu_kdZ8D34"
-    title="Restoe Bumi"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
-  <p>♫ A little melody for you</p>
-</div>
+<!-- Music Button -->
+<button id="musicButton" class="music-button" onclick="toggleMusic()">
+  ♫ <span>Play our little song</span>
+</button>
+
+<div id="youtubePlayer" style="position:absolute; left:-9999px;"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+let isPlaying = false;
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('youtubePlayer', {
+    height: '1',
+    width: '1',
+    videoId: 'Gfu_kdZ8D34',
+    playerVars: {
+      playsinline: 1
+    }
+  });
+}
+
+function toggleMusic() {
+  if (!player || !player.playVideo) return;
+
+  if (isPlaying) {
+    player.pauseVideo();
+    isPlaying = false;
+    document.querySelector('#musicButton span').textContent = 'Play our little song';
+  } else {
+    player.playVideo();
+    isPlaying = true;
+    document.querySelector('#musicButton span').textContent = 'Now playing ♡';
+  }
+}
+</script>
 </body>
 </html>
