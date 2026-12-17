@@ -174,3 +174,71 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+.kindness {
+  padding: 90px 20px;
+  text-align: center;
+  background: #EFE6DA;
+  margin-top: 40px;
+}
+
+.kindness h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.kindness > p {
+  color: #806B59;
+  line-height: 1.8;
+}
+
+.kindness-box {
+  max-width: 550px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: #FFFEFA;
+  border: 1px solid #D9CBBB;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(73,56,46,0.06);
+}
+
+.kindness-box textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 18px;
+  resize: vertical;
+  background: #F8F3EB;
+  border: 1px solid #E5DACE;
+  border-radius: 6px;
+  outline: none;
+  color: #49382E;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+}
+
+.kindness-box textarea:focus {
+  border-color: #9A7455;
+}
+
+.kindness-box .main-button {
+  margin-top: 20px;
+}
+
+#kindResult {
+  color: #806B59;
+  font-size: 13px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+@media (max-width: 500px) {
+  .kindness-box {
+    padding: 20px;
+  }
+
+  .kindness h2 {
+    font-size: 34px;
+  }
+}
