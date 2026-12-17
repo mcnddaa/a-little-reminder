@@ -283,22 +283,6 @@ function toggleMusic() {
       document.getElementById("randomText").textContent = notes[randomIndex];
     }
 
-    function toggleMusic() {
-      const music = document.getElementById("backgroundMusic");
-      const button = document.querySelector(".music-toggle");
-
-      if (music.paused) {
-        music.play().then(() => {
-          button.textContent = "♫ Now playing...";
-        }).catch(() => {
-          button.textContent = "♫ Add music.mp3 first";
-        });
-      } else {
-        music.pause();
-        button.textContent = "♫ A little melody";
-      }
-    }
-
     document.addEventListener("mousemove", function(e) {
       if (window.matchMedia("(pointer: coarse)").matches) return;
 
