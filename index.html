@@ -141,6 +141,40 @@ function sendKindness() {
   </div>
 </section>
 
+<section class="random-note">
+  <div class="eyebrow">JUST FOR YOU</div>
+  <h2>A little note from the universe.</h2>
+  <p>You never know which words you might need today.</p>
+
+  <div class="random-paper">
+    <div id="randomText">
+      Maybe something beautiful is waiting for you.
+    </div>
+
+    <button class="main-button" onclick="newNote()">
+      Give me another note ♡
+    </button>
+  </div>
+</section>
+
+<script>
+const notes = [
+  "You are allowed to take your time. Beautiful things don't always happen overnight. ♡",
+  "One day, you'll look back and be proud that you kept going.",
+  "You deserve friendships that feel safe and genuine.",
+  "Please remember to celebrate your little victories.",
+  "The world is a little brighter because you are in it.",
+  "You don't have to be extraordinary to deserve an extraordinary amount of love.",
+  "There is no deadline for becoming the person you want to be.",
+  "I hope something unexpectedly wonderful happens to you soon."
+];
+
+function newNote() {
+  const random = Math.floor(Math.random() * notes.length);
+  document.getElementById("randomText").textContent = notes[random];
+}
+</script>
+
     <footer>
       YOU ARE WORTHY OF GOOD THINGS.
     </footer>
