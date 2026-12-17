@@ -426,3 +426,22 @@ footer {
   transform: translateY(-7px);
   box-shadow: 0 12px 25px rgba(73, 56, 46, 0.10);
 }
+.cursor-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  color: #B99776;
+  font-size: 17px;
+  animation: heartFade 1s ease forwards;
+}
+
+@keyframes heartFade {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scale(1.5);
+  }
+}
