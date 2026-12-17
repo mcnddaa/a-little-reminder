@@ -25,7 +25,6 @@
 
     <main class="hero">
       <div class="eyebrow">A LITTLE CORNER OF THE INTERNET</div>
-
       <h1>Dear stranger,</h1>
 
       <p>
@@ -52,9 +51,7 @@
           You are allowed to grow slowly, change your mind,
           and begin again.
         </p>
-        <p>
-          Take your time. Your story is still unfolding.
-        </p>
+        <p>Take your time. Your story is still unfolding.</p>
         <p class="letter-signature">With love, from a stranger ♡</p>
       </div>
 
@@ -185,47 +182,23 @@
 
   </div>
 
- <button id="musicButton" class="music-button" onclick="toggleMusic()">
-  ♫ <span>Play Restoe Bumi</span>
-</button>
+  <!-- ONE MUSIC BUTTON -->
+  <button id="musicButton" class="music-button" onclick="toggleMusic()">
+    ♫ <span>Restoe Bumi</span>
+  </button>
 
-<div id="youtubePlayer" style="position:absolute; left:-9999px;"></div>
+  <!-- YouTube player -->
+  <div id="youtubePlayer"></div>
 
-<script src="https://www.youtube.com/iframe_api"></script>
-
-<script>
-let player;
-let isPlaying = false;
-
-function onYouTubeIframeAPIReady() {
-  player = new YT.Player('youtubePlayer', {
-    height: '1',
-    width: '1',
-    videoId: 'Gfu_kdZ8D34',
-    playerVars: { playsinline: 1 }
-  });
-}
-
-function toggleMusic() {
-  if (!player) return;
-
-  if (isPlaying) {
-    player.pauseVideo();
-    isPlaying = false;
-    document.querySelector('#musicButton span').textContent = 'Play Restoe Bumi';
-  } else {
-    player.playVideo();
-    isPlaying = true;
-    document.querySelector('#musicButton span').textContent = 'Now playing ♡';
-  }
-}
-</script>
-
+  <!-- Back to Top -->
   <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
     ↑ Back to top
   </button>
 
+  <script src="https://www.youtube.com/iframe_api"></script>
+
   <script>
+    // LETTER
     function openLetter() {
       const envelope = document.getElementById("envelope");
       const letter = document.getElementById("letter");
@@ -234,13 +207,11 @@ function toggleMusic() {
       letter.classList.toggle("show-letter");
     }
 
+    // MESSAGES
     const messages = [
       "You have done enough for today. Rest is not something you have to earn. Take a breath, slow down, and be gentle with yourself. ♡",
-
       "Even when the world feels quiet, your presence matters. You deserve friendships, kindness, and people who appreciate you. ♡",
-
       "You are allowed to learn at your own pace. You do not need to compare your journey with someone else's. Keep going. ✧",
-
       "There are still beautiful moments waiting for you. A new morning, an unexpected smile, and little beginnings. Don't lose hope. ♡"
     ];
 
@@ -255,6 +226,7 @@ function toggleMusic() {
       });
     }
 
+    // KINDNESS
     function sendKindness() {
       const input = document.getElementById("kindMessage");
       const result = document.getElementById("kindResult");
@@ -268,6 +240,7 @@ function toggleMusic() {
       input.value = "";
     }
 
+    // RANDOM NOTES
     const notes = [
       "Good things can still find their way to you.",
       "You are allowed to begin again.",
@@ -283,6 +256,7 @@ function toggleMusic() {
       document.getElementById("randomText").textContent = notes[randomIndex];
     }
 
+    // CURSOR HEARTS
     document.addEventListener("mousemove", function(e) {
       if (window.matchMedia("(pointer: coarse)").matches) return;
 
@@ -295,10 +269,10 @@ function toggleMusic() {
       heart.style.top = e.clientY + "px";
 
       document.body.appendChild(heart);
-
       setTimeout(() => heart.remove(), 1000);
     });
 
+    // CLICK SPARKLES
     document.addEventListener("click", function(e) {
       if (e.target.closest("button, textarea")) return;
 
@@ -314,48 +288,51 @@ function toggleMusic() {
         sparkle.style.top = e.clientY + (Math.random() * 40 - 20) + "px";
 
         document.body.appendChild(sparkle);
-
         setTimeout(() => sparkle.remove(), 900);
       }
     });
-  </script>
-<!-- Music Button -->
-<button id="musicButton" class="music-button" onclick="toggleMusic()">
-  ♫ <span>Restoe Bumi</span>
-</button>
 
-<div id="youtubePlayer" style="position:absolute; left:-9999px;"></div>
+    // MUSIC PLAYER
+    let player;
+    let isPlaying = false;
 
-<script src="https://www.youtube.com/iframe_api"></script>
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("youtubePlayer", {
+        height: "200",
+        width: "300",
+        videoId: "Gfu_kdZ8D34",
+        playerVars: {
+          playsinline: 1
+        },
+        events: {
+          onStateChange: function(event) {
+            const buttonText = document.querySelector("#musicButton span");
 
-<script>
-let player;
-let isPlaying = false;
-
-function onYouTubeIframeAPIReady() {
-  player = new YT.Player('youtubePlayer', {
-    height: '1',
-    width: '1',
-    videoId: 'Gfu_kdZ8D34',
-    playerVars: {
-      playsinline: 1
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              buttonText.textContent = "Now playing ♡";
+            } else if (
+              event.data === YT.PlayerState.PAUSED ||
+              event.data === YT.PlayerState.ENDED
+            ) {
+              isPlaying = false;
+              buttonText.textContent = "Restoe Bumi";
+            }
+          }
+        }
+      });
     }
-  });
-}
 
-function toggleMusic() {
-  if (!player || !player.playVideo) return;
+    function toggleMusic() {
+      if (!player || !player.playVideo) return;
 
-  if (isPlaying) {
-    player.pauseVideo();
-    isPlaying = false;
-    document.querySelector('#musicButton span').textContent = 'Restoe Bumi♡';
-  } else {
-    player.playVideo();
-    isPlaying = true;
-    document.querySelector('#musicButton span').textContent = 'Now playing ♡';
-  }
-}
-</script>
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    }
+  </script>
+
 </body>
 </html>
