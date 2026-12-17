@@ -239,7 +239,7 @@ function newNote() {
     const heart = document.createElement("span");
 
     heart.className = "cursor-heart";
-    heart.innerHTML = "♡";
+    heart.innerHTML = ["♡", "✧", "✦", "୨୧"][Math.floor(Math.random() * 4)];
 
     heart.style.left = e.clientX + "px";
     heart.style.top = e.clientY + "px";
