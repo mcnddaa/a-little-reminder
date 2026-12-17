@@ -4,26 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little Reminder</title>
+  <meta name="theme-color" content="#F8F3EB">
+  <meta name="description" content="A little corner of kindness, made for everyone.">
+  <title>A Little Reminder — by Amanda</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<body>
-  <div class="sparkle">✦</div>
+
+  <div class="sparkle sparkle-one">✦</div>
   <div class="sparkle sparkle-two">✧</div>
   <div class="sparkle sparkle-three">✦</div>
 
   <div class="container">
-  <div class="container">
 
     <nav>
-      <div class="logo">a little reminder ♡</div>
-      <div>made with kindness</div>
+      <div class="logo">a little reminder <span>♡</span></div>
+      <div class="nav-note">made with kindness</div>
     </nav>
 
     <main class="hero">
-
       <div class="eyebrow">A LITTLE CORNER OF THE INTERNET</div>
 
       <h1>Dear stranger,</h1>
@@ -34,243 +34,279 @@
         you needed today.
       </p>
 
-     
-<button class="main-button" onclick="openLetter()">
-  Open your little letter ♡
-</button>
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-flap"></div>
+        <div class="envelope-paper">
+          <span>For you, with love ♡</span>
+        </div>
+        <div class="envelope-front"></div>
+      </div>
 
-<div class="envelope" id="envelope" onclick="openLetter()">
-  <div class="envelope-flap"></div>
-  <div class="envelope-paper">
-    <span>For you, with love ♡</span>
-  </div>
-  <div class="envelope-front"></div>
-</div>
+      <button class="main-button" onclick="openLetter()">
+        Open your little letter ♡
+      </button>
 
-
-      <div id="letter" style="display:none; margin-top:35px;">
+      <div id="letter" class="hidden-letter">
         <p>
           You don't have to have everything figured out.
           You are allowed to grow slowly, change your mind,
           and begin again.
-          <br><br>
-          I hope life gives you more reasons to smile.
-          <br><br>
-          With love, from a stranger ♡
         </p>
+        <p>
+          Take your time. Your story is still unfolding.
+        </p>
+        <p class="letter-signature">With love, from a stranger ♡</p>
       </div>
 
+      <div class="scroll-note">SCROLL A LITTLE, STAY A LITTLE</div>
     </main>
 
-<section class="letters">
-  <div class="eyebrow">A LETTER FOR YOUR HEART</div>
-  <h2>What do you need today?</h2>
-  <p>Choose a little letter. It was written with you in mind.</p>
+    <section class="letters section">
+      <div class="eyebrow">A NOTE FOR YOUR HEART</div>
+      <h2>What do you need to hear today?</h2>
+      <p class="section-intro">
+        Pick a little letter. Maybe one of them is meant for you.
+      </p>
 
-  <div class="letter-grid">
-    <button onclick="showMessage(0)">♡ When you're tired</button>
-    <button onclick="showMessage(1)">♡ When you're lonely</button>
-    <button onclick="showMessage(2)">♡ When you doubt yourself</button>
-    <button onclick="showMessage(3)">♡ When you need hope</button>
-  </div>
+      <div class="letter-grid">
+        <button class="letter-card" onclick="showMessage(0)">
+          <span class="card-symbol">☁</span>
+          <span>When you're tired</span>
+          <small>open this little note</small>
+        </button>
 
-  <div id="message" class="message"></div>
-</section>
+        <button class="letter-card" onclick="showMessage(1)">
+          <span class="card-symbol">♡</span>
+          <span>When you feel alone</span>
+          <small>open this little note</small>
+        </button>
 
-<script>
-const messages = [
-  "Dear you, you have done enough for today. Rest is not a reward you have to earn. You deserve it, too. ♡",
-  "Dear stranger, even when the world feels quiet, your presence still matters. You are worthy of friendship and kindness.",
-  "Please don't measure your worth by how far others have gone. Your journey is allowed to look different. ♡",
-  "Some beautiful things take time. Keep giving yourself the chance to discover them."
-];
+        <button class="letter-card" onclick="showMessage(2)">
+          <span class="card-symbol">✧</span>
+          <span>When you doubt yourself</span>
+          <small>open this little note</small>
+        </button>
 
-function showMessage(index) {
-  const box = document.getElementById("message");
-  box.innerHTML = "<h3>Dear stranger,</h3><p>" + messages[index] + "</p><span>With kindness, ♡</span>";
-  box.style.display = "block";
-}
-</script>
+        <button class="letter-card" onclick="showMessage(3)">
+          <span class="card-symbol">☀</span>
+          <span>When you need hope</span>
+          <small>open this little note</small>
+        </button>
+      </div>
 
-<section class="kindness">
-  <div class="eyebrow">SPREAD A LITTLE KINDNESS</div>
-  <h2>Leave a little love.</h2>
-  <p>Write something kind for someone you may never meet.</p>
+      <div id="message" class="message-box">
+        <span class="message-heart">♡</span>
+        <p id="messageText">Your little message will appear here.</p>
+      </div>
+    </section>
 
-  <div class="kindness-box">
-    <textarea id="kindMessage"
-      placeholder="Write your little message here..."></textarea>
+    <section class="kindness section">
+      <div class="eyebrow">A LITTLE KINDNESS</div>
+      <h2>Leave a little kindness behind.</h2>
+      <p class="section-intro">
+        Write a kind thought for anyone who might need it.
+      </p>
 
-    <button class="main-button" onclick="sendKindness()">
-      Send a little kindness ♡
-    </button>
+      <textarea
+        id="kindMessage"
+        placeholder="Write something kind..."
+        maxlength="180"
+      ></textarea>
 
-    <p id="kindResult"></p>
-  </div>
-</section>
+      <button class="outline-button" onclick="sendKindness()">
+        Send a little kindness ♡
+      </button>
 
-<script>
-function sendKindness() {
-  const input = document.getElementById("kindMessage");
-  const result = document.getElementById("kindResult");
+      <p id="kindResult" class="kind-result"></p>
+      <small class="privacy-note">
+        Your message stays on this page and is not publicly saved.
+      </small>
+    </section>
 
-  if (input.value.trim() === "") {
-    result.textContent = "Write a little message first ♡";
-    return;
-  }
+    <section class="little-things section">
+      <div class="eyebrow">THE LITTLE THINGS</div>
+      <h2>Sometimes, happiness is quiet.</h2>
+      <p class="section-intro">
+        A few little things worth remembering.
+      </p>
 
-  result.textContent = "Thank you for making the internet a kinder place. ♡";
-  input.value = "";
-}
-</script>
+      <div class="things-grid">
+        <div class="thing-card">
+          <span>01</span>
+          <h3>Slow mornings</h3>
+          <p>There is beauty in taking your time.</p>
+        </div>
 
-<section class="little-things">
-  <div class="eyebrow">A GENTLE REMINDER</div>
-  <h2>Little things worth remembering.</h2>
-  <p>Sometimes, the smallest things make life beautiful.</p>
+        <div class="thing-card">
+          <span>02</span>
+          <h3>Kind people</h3>
+          <p>May you always find gentle hearts.</p>
+        </div>
 
-  <div class="things-grid">
-    <div class="thing-card">
-      <span>☁</span>
-      <h3>Slow mornings</h3>
-      <p>Having nowhere to rush to.</p>
+        <div class="thing-card">
+          <span>03</span>
+          <h3>Little beginnings</h3>
+          <p>Every beautiful story starts somewhere.</p>
+        </div>
+
+        <div class="thing-card">
+          <span>04</span>
+          <h3>Quiet nights</h3>
+          <p>Rest. Tomorrow is another page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="random-note section">
+      <div class="eyebrow">A NOTE FROM THE UNIVERSE</div>
+      <h2>A little reminder, just for you.</h2>
+
+      <div class="random-paper">
+        <span>✧</span>
+        <p id="randomText">
+          Good things can still find their way to you.
+        </p>
+        <span>♡</span>
+      </div>
+
+      <button class="outline-button" onclick="newNote()">
+        Give me another note
+      </button>
+    </section>
+
+    <div class="heart-decoration">
+      A little reminder, made with love by Amanda ♡
     </div>
 
-    <div class="thing-card">
-      <span>♡</span>
-      <h3>Kind people</h3>
-      <p>People who make you feel at home.</p>
-    </div>
-
-    <div class="thing-card">
-      <span>✿</span>
-      <h3>Little beginnings</h3>
-      <p>Getting another chance to try.</p>
-    </div>
-
-    <div class="thing-card">
-      <span>☾</span>
-      <h3>Quiet nights</h3>
-      <p>Finally finding a moment of peace.</p>
-    </div>
-  </div>
-</section>
-
-<section class="random-note">
-  <div class="eyebrow">JUST FOR YOU</div>
-  <h2>A little note from the universe.</h2>
-  <p>You never know which words you might need today.</p>
-
-  <div class="random-paper">
-    <div id="randomText">
-      Maybe something beautiful is waiting for you.
-    </div>
-
-    <button class="main-button" onclick="newNote()">
-      Give me another note ♡
-    </button>
-  </div>
-</section>
-
-<script>
-const notes = [
-  "You are allowed to take your time. Beautiful things don't always happen overnight. ♡",
-  "One day, you'll look back and be proud that you kept going.",
-  "You deserve friendships that feel safe and genuine.",
-  "Please remember to celebrate your little victories.",
-  "The world is a little brighter because you are in it.",
-  "You don't have to be extraordinary to deserve an extraordinary amount of love.",
-  "There is no deadline for becoming the person you want to be.",
-  "I hope something unexpectedly wonderful happens to you soon."
-];
-
-function newNote() {
-  const random = Math.floor(Math.random() * notes.length);
-  document.getElementById("randomText").textContent = notes[random];
-}
-</script>
-<div class="heart-decoration">
-  A little reminder, made with love by Septia Amanda ♡
-</div>
     <footer>
-      YOU ARE WORTHY OF GOOD THINGS.
+      <p>YOU ARE WORTHY OF GOOD THINGS.</p>
+      <small>Made with kindness · 2026</small>
     </footer>
 
   </div>
 
-  <script>
-    function openLetter() {
-  const envelope = document.getElementById("envelope");
-  const letter = document.getElementById("letter");
+  <audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
 
-  envelope.classList.add("opened");
-  letter.style.display = "block";
-}
-  </script>
-<audio id="backgroundMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<button class="music-toggle" onclick="toggleMusic()">
-  ♫ Play our little song
-</button>
-
-<script>
- function toggleMusic() {
-  const music = document.getElementById("backgroundMusic");
-  const button = document.querySelector(".music-toggle");
-
-  if (music.paused) {
-    music.play();
-    button.innerHTML = "♫ Now playing...";
-  } else {
-    music.pause();
-    button.innerHTML = "♫ A little melody";
-  }
-}
-</script>
-      </script>
+  <button class="music-toggle" onclick="toggleMusic()">
+    ♫ A little melody
+  </button>
 
   <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
     ↑ Back to top
   </button>
-<script>
-  document.addEventListener("mousemove", function(e) {
-    const heart = document.createElement("span");
 
-    heart.className = "cursor-heart";
-    heart.innerHTML = ["♡", "✧", "✦", "୨୧"][Math.floor(Math.random() * 4)];
+  <script>
+    function openLetter() {
+      const envelope = document.getElementById("envelope");
+      const letter = document.getElementById("letter");
 
-    heart.style.left = e.clientX + "px";
-    heart.style.top = e.clientY + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.remove();
-    }, 1000);
-  });
-</script>
-    <script>
-  document.addEventListener("click", function(e) {
-    const symbols = ["♡", "✧", "✦"];
-
-    for (let i = 0; i < 5; i++) {
-      const sparkle = document.createElement("span");
-
-      sparkle.className = "click-sparkle";
-      sparkle.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
-
-      sparkle.style.left = e.clientX + (Math.random() * 40 - 20) + "px";
-      sparkle.style.top = e.clientY + (Math.random() * 40 - 20) + "px";
-
-      document.body.appendChild(sparkle);
-
-      setTimeout(() => sparkle.remove(), 900);
+      envelope.classList.toggle("opened");
+      letter.classList.toggle("show-letter");
     }
-  });
-</script>
-</body>
-</html>
+
+    const messages = [
+      "You have done enough for today. Rest is not something you have to earn. Take a breath, slow down, and be gentle with yourself. ♡",
+
+      "Even when the world feels quiet, your presence matters. You deserve friendships, kindness, and people who appreciate you. ♡",
+
+      "You are allowed to learn at your own pace. You do not need to compare your journey with someone else's. Keep going. ✧",
+
+      "There are still beautiful moments waiting for you. A new morning, an unexpected smile, and little beginnings. Don't lose hope. ♡"
+    ];
+
+    function showMessage(index) {
+      const messageBox = document.getElementById("message");
+      document.getElementById("messageText").textContent = messages[index];
+
+      messageBox.classList.add("visible");
+      messageBox.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+
+    function sendKindness() {
+      const input = document.getElementById("kindMessage");
+      const result = document.getElementById("kindResult");
+
+      if (input.value.trim() === "") {
+        result.textContent = "Write a little kindness first. ♡";
+        return;
+      }
+
+      result.textContent = "Thank you for leaving a little kindness here. ♡";
+      input.value = "";
+    }
+
+    const notes = [
+      "Good things can still find their way to you.",
+      "You are allowed to begin again.",
+      "Your pace is still a beautiful pace.",
+      "Some of the best things take time.",
+      "Be proud of how far you have come.",
+      "You deserve a life that feels peaceful.",
+      "There is no deadline for becoming yourself."
+    ];
+
+    function newNote() {
+      const randomIndex = Math.floor(Math.random() * notes.length);
+      document.getElementById("randomText").textContent = notes[randomIndex];
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById("backgroundMusic");
+      const button = document.querySelector(".music-toggle");
+
+      if (music.paused) {
+        music.play().then(() => {
+          button.textContent = "♫ Now playing...";
+        }).catch(() => {
+          button.textContent = "♫ Add music.mp3 first";
+        });
+      } else {
+        music.pause();
+        button.textContent = "♫ A little melody";
+      }
+    }
+
+    document.addEventListener("mousemove", function(e) {
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+
+      const heart = document.createElement("span");
+      const symbols = ["♡", "✧", "✦"];
+
+      heart.className = "cursor-heart";
+      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      heart.style.left = e.clientX + "px";
+      heart.style.top = e.clientY + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 1000);
+    });
+
+    document.addEventListener("click", function(e) {
+      if (e.target.closest("button, textarea")) return;
+
+      const symbols = ["♡", "✧", "✦"];
+
+      for (let i = 0; i < 4; i++) {
+        const sparkle = document.createElement("span");
+
+        sparkle.className = "click-sparkle";
+        sparkle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        sparkle.style.left = e.clientX + (Math.random() * 40 - 20) + "px";
+        sparkle.style.top = e.clientY + (Math.random() * 40 - 20) + "px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 900);
+      }
+    });
+  </script>
+
 </body>
 </html>
