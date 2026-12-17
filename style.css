@@ -350,3 +350,41 @@ footer {
     transform: scale(1.2);
   }
 }
+.music-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  padding: 13px 22px;
+  border: 1px solid #D9C3A9;
+  border-radius: 30px;
+  background: #FFFCF7;
+  color: #49382E;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(73, 56, 46, 0.08);
+  transition: 0.3s;
+  z-index: 10;
+}
+
+.music-toggle:hover {
+  background: #49382E;
+  color: white;
+  transform: translateY(-3px);
+}
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+.music-toggle {
+  animation: musicFloat 3s ease-in-out infinite;
+}
+
+@keyframes musicFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
