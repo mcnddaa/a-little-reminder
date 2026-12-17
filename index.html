@@ -7,10 +7,57 @@
   <title>A Little Reminder</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <h1>Dear stranger,</h1>
-  <p>I'm glad you found your way here.</p>
+  <div class="container">
+
+    <nav>
+      <div class="logo">a little reminder ♡</div>
+      <div>made with kindness</div>
+    </nav>
+
+    <main class="hero">
+
+      <div class="eyebrow">A LITTLE CORNER OF THE INTERNET</div>
+
+      <h1>Dear stranger,</h1>
+
+      <p>
+        Maybe you found this place by accident.
+        But perhaps, this is exactly the little reminder
+        you needed today.
+      </p>
+
+      <button class="main-button" onclick="openLetter()">
+        Open your little letter ♡
+      </button>
+
+      <div id="letter" style="display:none; margin-top:35px;">
+        <p>
+          You don't have to have everything figured out.
+          You are allowed to grow slowly, change your mind,
+          and begin again.
+          <br><br>
+          I hope life gives you more reasons to smile.
+          <br><br>
+          With love, from a stranger ♡
+        </p>
+      </div>
+
+    </main>
+
+    <footer>
+      YOU ARE WORTHY OF GOOD THINGS.
+    </footer>
+
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById("letter").style.display = "block";
+    }
+  </script>
 
 </body>
 </html>
