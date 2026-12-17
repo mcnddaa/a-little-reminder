@@ -29,9 +29,19 @@
         you needed today.
       </p>
 
-      <button class="main-button" onclick="openLetter()">
-        Open your little letter ♡
-      </button>
+     
+<button class="main-button" onclick="openLetter()">
+  Open your little letter ♡
+</button>
+
+<div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="envelope-flap"></div>
+  <div class="envelope-paper">
+    <span>For you, with love ♡</span>
+  </div>
+  <div class="envelope-front"></div>
+</div>
+
 
       <div id="letter" style="display:none; margin-top:35px;">
         <p>
@@ -183,8 +193,12 @@ function newNote() {
 
   <script>
     function openLetter() {
-      document.getElementById("letter").style.display = "block";
-    }
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+
+  envelope.classList.add("opened");
+  letter.style.display = "block";
+}
   </script>
 
 </body>
