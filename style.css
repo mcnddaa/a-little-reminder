@@ -292,3 +292,11 @@ footer {
     padding: 30px 20px;
   }
 }
+.envelope:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(73, 56, 46, 0.15);
+}
+
+.envelope:not(.opened):hover .envelope-flap {
+  transform: rotateX(15deg);
+}
