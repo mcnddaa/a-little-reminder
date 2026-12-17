@@ -86,3 +86,91 @@ footer {
   font-size: 11px;
   letter-spacing: 2px;
 }
+.letters {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.letters h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.letters > p {
+  color: #806B59;
+  line-height: 1.8;
+}
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 650px;
+  margin: 40px auto;
+}
+
+.letter-grid button {
+  background: #FFFEFA;
+  border: 1px solid #E5DACE;
+  padding: 22px 12px;
+  border-radius: 12px;
+  color: #49382E;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.letter-grid button:hover {
+  background: #E9DFD1;
+  transform: translateY(-4px);
+}
+
+.message {
+  display: none;
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 40px 30px;
+  background: #FFFEFA;
+  border: 1px solid #D9CBBB;
+  border-radius: 4px;
+  box-shadow: 0 10px 35px rgba(73,56,46,0.08);
+  animation: appear 0.7s ease;
+}
+
+.message h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.message p {
+  color: #806B59;
+  line-height: 2;
+}
+
+.message span {
+  display: block;
+  margin-top: 25px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 500px) {
+  .letter-grid {
+    grid-template-columns: 1fr;
+  }
+}
