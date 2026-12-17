@@ -30,9 +30,10 @@ nav {
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-}
+ font-family: 'Cormorant Garamond', serif;
+font-size: 27px;
+font-weight: 500;
+letter-spacing: 1px;
 
 .hero {
   min-height: 80vh;
@@ -52,7 +53,8 @@ nav {
 }
 
 h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Cormorant Garamond', serif;
+letter-spacing: -2px;
   font-size: clamp(45px, 8vw, 85px);
   font-weight: 400;
   margin-bottom: 20px;
@@ -444,4 +446,12 @@ footer {
     opacity: 0;
     transform: translateY(-35px) scale(1.5);
   }
+}
+.heart-decoration {
+  font-family: 'Italianno', cursive;
+  font-size: 30px;
+  color: #9A7455;
+  letter-spacing: 0.5px;
+  text-align: center;
+  padding: 25px 10px;
 }
